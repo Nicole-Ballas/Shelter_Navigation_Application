@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Page template used by build.py. Angeline’s Day Center, 2030 3rd Ave, Seattle, WA 98121 and 2030%203rd%20Ave%2C%20Seattle%2C%20WA%2098121 come from destinations.csv.
+     Edit the look here, then re-run build.py. Don't edit the generated pages in docs/. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angeline’s Day Center | Shelter Navigation</title>
+<!-- Overpass: derived from U.S. Highway Gothic signage lettering. Loaded without blocking, so the page still appears on a slow network. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root {
+    --sign-green: #14563f;
+    --sign-green-deep: #0d3f2e;
+    --paper: #f2efe8;
+    --ink: #1c1c1a;
+    --line: #d8d3c6;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Overpass', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---- Header styled as a highway sign ---- */
+  header {
+    background: var(--sign-green);
+    color: var(--white);
+    padding: 28px 20px 22px;
+    border-bottom: 6px solid var(--sign-green-deep);
+  }
+  .header-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    border: 3px solid var(--white);
+    border-radius: 14px;
+    padding: 18px 20px 14px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+  .address {
+    margin-top: 10px;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  /* ---- Direction buttons ---- */
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 22px 14px 32px;
+  }
+  .map-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    margin-bottom: 12px;
+    border: 2px solid var(--sign-green);
+    border-radius: 12px;
+    background: var(--sign-green);
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .map-link.secondary { background: var(--white); color: var(--sign-green); }
+  .map-link:active { opacity: 0.85; }
+  .map-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .map-link[hidden] { display: none; }
+
+  .notice {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  footer {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    font-size: 13px;
+    color: #6b6a63;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Welcome to KCOEM</div>
+    <h1>Angeline’s Day Center</h1>
+    <div class="address">2030 3rd Ave, Seattle, WA 98121</div>
+  </div>
+</header>
+
+<!-- ACTIVE -->
+<main>
+  <a class="map-link" id="apple" hidden href="https://maps.apple.com/?daddr=2030%203rd%20Ave%2C%20Seattle%2C%20WA%2098121&amp;dirflg=d">Directions in Apple Maps <span aria-hidden="true">&rarr;</span></a>
+  <!-- The Google link is plain HTML, so it works even if the script below doesn't run. -->
+  <a class="map-link" id="google" href="https://www.google.com/maps/dir/?api=1&amp;destination=2030%203rd%20Ave%2C%20Seattle%2C%20WA%2098121&amp;travelmode=driving">Directions in Google Maps <span aria-hidden="true">&rarr;</span></a>
+  <a class="map-link secondary" id="other" hidden href="geo:0,0?q=2030%203rd%20Ave%2C%20Seattle%2C%20WA%2098121">Open in another maps app <span aria-hidden="true">&rarr;</span></a>
+</main>
+
+<footer>Tap a button for driving directions.</footer>
+
+<script>
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+  || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); // iPadOS
+
+if (isIOS) {
+  document.getElementById("apple").hidden = false;
+  document.getElementById("google").classList.add("secondary");
+} else if (/Android/i.test(navigator.userAgent)) {
+  document.getElementById("other").hidden = false; // geo: link opens the phone's app chooser
+}
+</script>
+<!-- /ACTIVE -->
+
+</body>
+</html>
