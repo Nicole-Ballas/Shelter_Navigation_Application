@@ -1,0 +1,52 @@
+name: Update pages from destinations.csv
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - destinations.csv
+      - destination_template.html
+      - build.py
+      - .github/workflows/build.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the rebuilt pages
+  pages: write # ask GitHub Pages to publish them
+
+concurrency:
+  group: build-pages
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main # the latest CSV, even if this run waited behind another
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install segno==1.6.6
+
+      # Stops here, leaving the live site as it was, if the CSV has a mistake.
+      - run: python build.py
+
+      - name: Commit the rebuilt files
+        run: |
+          git add docs qr_codes README.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild pages from destinations.csv"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      # Commits pushed by a workflow don't trigger a Pages build, so request one.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
